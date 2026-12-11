@@ -227,12 +227,12 @@ p, li, span, div, label { font-family: 'Inter', sans-serif; }
 .st-key-samplebtn button:hover p, .st-key-clearbtn button:hover p { color: var(--accent) !important; }
 
 /* model chips */
-[data-testid="stRadioGroup"] { gap: 8px !important; flex-wrap: wrap; }
+[data-testid="stRadioGroup"] { gap: 7px !important; flex-wrap: wrap; }
 [data-testid="stRadioOption"] { background: transparent; border: 1px solid #262A33; border-radius: 10px;
-  padding: 8px 13px; margin: 0 !important; }
+  padding: 8px 11px; margin: 0 !important; }
 [data-testid="stRadioOption"] > div { gap: 0 !important; }
 [data-testid="stRadioOption"] > div > div:not([data-testid="stMarkdownContainer"]) { display: none !important; }
-[data-testid="stRadioOption"] p { font-size: 13px; color: var(--ink2); font-weight: 500; }
+[data-testid="stRadioOption"] p { font-size: 12.5px; color: var(--ink2); font-weight: 500; }
 [data-testid="stRadioOption"][data-selected="true"] { background: var(--accent); border-color: var(--accent); }
 [data-testid="stRadioOption"][data-selected="true"] p { color: #08090C; font-weight: 600; }
 
@@ -380,7 +380,7 @@ with predict_tab:
     with right:
         verdict_slot = st.empty()
 
-    ctl_left, ctl_right = st.columns([1.7, 1], gap="large")
+    ctl_left, ctl_right = st.columns([1.85, 1], gap="large")
 
     with ctl_left:
         st.markdown('<div class="eyebrow">Model</div>', unsafe_allow_html=True)
