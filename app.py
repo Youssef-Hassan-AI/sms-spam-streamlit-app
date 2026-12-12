@@ -10,7 +10,7 @@ from sklearn.metrics import confusion_matrix, f1_score, precision_score, recall_
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
-APP_MODEL_ALLOWLIST = ("Stacking", "LinearSVC", "RandomForest", "MultinomialNB")
+APP_MODEL_ALLOWLIST = ("LinearSVC",)
 DATA_CSV = BASE_DIR / "data" / "data_set_clean.csv"
 SPLIT_NPZ = BASE_DIR / "data" / "common_split_indices.npz"
 RAW_FILE = BASE_DIR / "data" / "SMSSpamCollection"
@@ -22,7 +22,8 @@ STOPWORDS = set(
     doesn doesn't doing don don't down during each few for from further had hadn hadn't has hasn
     hasn't have haven haven't having he he'd he'll he's her here hers herself him himself his how
     i i'd i'll i'm i've if in into is isn isn't it it'd it'll it's its itself just ll m ma me
-    mightn mightn't more most mustn mustn't my myself needn needn't now o of off on once only or
+
+                                                    mightn mightn't more most mustn mustn't my myself needn needn't now o of off on once only or
     other our ours ourselves out over own re s same shan shan't she she'd she'll she's should
     should've shouldn shouldn't so some such t than that that'll the their theirs them themselves
     then there these they they'd they'll they're they've this those through to too under until up
