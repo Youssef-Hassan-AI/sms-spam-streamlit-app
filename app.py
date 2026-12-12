@@ -22,8 +22,7 @@ STOPWORDS = set(
     doesn doesn't doing don don't down during each few for from further had hadn hadn't has hasn
     hasn't have haven haven't having he he'd he'll he's her here hers herself him himself his how
     i i'd i'll i'm i've if in into is isn isn't it it'd it'll it's its itself just ll m ma me
-
-                                                    mightn mightn't more most mustn mustn't my myself needn needn't now o of off on once only or
+    mightn mightn't more most mustn mustn't my myself needn needn't now o of off on once only or
     other our ours ourselves out over own re s same shan shan't she she'd she'll she's should
     should've shouldn shouldn't so some such t than that that'll the their theirs them themselves
     then there these they they'd they'll they're they've this those through to too under until up
@@ -402,9 +401,9 @@ if missing:
     st.warning(f"These saved models did not load and are left out of the picker: {', '.join(missing)}.")
 
 ranked_models = list(comparison["Model"]) if not comparison.empty else list(models.keys())
-st.session_state.setdefault("model_choice", ranked_models[0])
-if st.session_state["model_choice"] not in ranked_models:
-    st.session_state["model_choice"] = ranked_models[0]
+st.session_state.setdefault("linear_svc_model_choice", ranked_models[0])
+if st.session_state["linear_svc_model_choice"] not in ranked_models:
+    st.session_state["linear_svc_model_choice"] = ranked_models[0]
 
 SAMPLE_SPAM = (
     "Congrats! 1 year special cinema pass for 2 is yours. call 09061209465 now! "
@@ -471,7 +470,7 @@ with predict_tab:
             "Model",
             ranked_models,
             horizontal=True,
-            key="model_choice",
+            key="linear_svc_model_choice",
             label_visibility="collapsed",
         )
 
