@@ -10,6 +10,7 @@ from sklearn.metrics import confusion_matrix, f1_score, precision_score, recall_
 
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
+APP_MODEL_ALLOWLIST = ("Stacking", "LinearSVC", "RandomForest", "MultinomialNB")
 DATA_CSV = BASE_DIR / "data" / "data_set_clean.csv"
 SPLIT_NPZ = BASE_DIR / "data" / "common_split_indices.npz"
 RAW_FILE = BASE_DIR / "data" / "SMSSpamCollection"
@@ -65,7 +66,7 @@ def load_models():
     if not MODELS_DIR.exists():
         return models
 
-    files = sorted(list(MODELS_DIR.glob("*.pkl")) + list(MODELS_DIR.glob("*.joblib")))
+    files = [MODELS_DIR / f"{name}.pkl" for name in APP_MODEL_ALLOWLIST]
     for path in files:
         if "vectorizer" in path.stem.lower():
             continue
@@ -311,8 +312,8 @@ facts = dataset_facts()
 
 if not models:
     st.error(
-        f"No saved models found in {MODELS_DIR.name}/. Put the .pkl model files there "
-        "(MultinomialNB, LogisticRegression, LinearSVC, DecisionTree, RandomForest, KNN, Stacking)."
+        f"No supported saved models found in {MODELS_DIR.name}/. Add one of the supported model files: "
+        f"{', '.join(APP_MODEL_ALLOWLIST)}."
     )
     st.stop()
 
